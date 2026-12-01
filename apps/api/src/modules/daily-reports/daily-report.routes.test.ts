@@ -1,4 +1,5 @@
-import { beforeEach, describe, expect, test } from "bun:test";
+import { beforeEach, describe, expect, spyOn, test } from "bun:test";
+import { app } from "../../app";
 import {
   call,
   createDailyReport,
@@ -8,6 +9,7 @@ import {
   MISSING_ID,
   resetDb,
 } from "../../test/helpers";
+import * as pdfRenderer from "./pdf/report-pdf.renderer";
 
 // Two projects, one well and one section each, so a filter has something to leave out.
 let alpha: { projectId: string; wellId: string; sectionId: string };
@@ -24,6 +26,52 @@ beforeEach(async () => {
   await resetDb();
   alpha = await setUpProject("Alpha");
   beta = await setUpProject("Beta");
+});
+
+describe("GET /daily-reports/:id/pdf", () => {
+  test("exports the selected well with escaped print data and an attachment filename", async () => {
+    const well = await createWell(alpha.projectId, {
+      name: "Well & <East>",
+      rig_name: "Rig 7",
+    });
+    const section = await createSection(well.id);
+    const report = await createDailyReport(well.id, section.id, {
+      report_no: 11,
+      report_date: "2026-08-07",
+      bit_depth_m: 2250,
+    });
+    const renderer = spyOn(pdfRenderer, "renderReportPdf").mockResolvedValue(
+      new TextEncoder().encode("%PDF-test-asset").buffer,
+    );
+    try {
+      const request = new Request(
+        `http://localhost/daily-reports/${report.id}/pdf`,
+      );
+      const response = await app.handle(request);
+      expect(response.status).toBe(200);
+      expect(response.headers.get("content-type")).toBe("application/pdf");
+      expect(response.headers.get("content-disposition")).toContain(
+        'filename="DMR-SAVA-011, Well & -East-, RIG Rig 7, 2026.08.07.pdf"',
+      );
+      expect(await response.text()).toBe("%PDF-test-asset");
+      const html = renderer.mock.calls[0]?.[0];
+      expect(html).toContain("Well &amp; &lt;East&gt;");
+      expect(html).toContain("2,250");
+      expect(html).toContain("WELLSITE CHEMICAL INVENTORY");
+      expect(html).not.toContain("{{");
+    } finally {
+      renderer.mockRestore();
+    }
+  });
+
+  test("returns 404 for a missing report", async () => {
+    const { status, body } = await call(
+      "GET",
+      `/daily-reports/${MISSING_ID}/pdf`,
+    );
+    expect(status).toBe(404);
+    expect(body.code).toBe("NOT_FOUND");
+  });
 });
 
 describe("GET /daily-reports", () => {

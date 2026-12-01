@@ -1,0 +1,485 @@
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+:root {
+  color: #000;
+  font:
+    6.35pt / 1.05 Arial,
+    sans-serif;
+  --rule: 0.18mm solid #353535;
+  --divider: 0.42mm solid #000;
+  --frame: 0.65mm solid #000;
+}
+
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+p,
+dl,
+dd {
+  margin: 0;
+}
+
+.sheet {
+  width: 210mm;
+  min-height: 297mm;
+  margin-inline: auto;
+  padding-inline: 8mm 6.8mm;
+  background: #fff;
+}
+
+.report {
+  padding-top: 22.2mm;
+}
+.inventory {
+  padding-top: 15mm;
+  break-before: page;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+th,
+td {
+  padding: 0 0.3mm;
+  border: var(--rule);
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+td {
+  text-align: center;
+}
+
+.masthead {
+  position: relative;
+  height: 14.5mm;
+  border: var(--frame);
+  border-bottom: 0;
+  display: grid;
+  align-content: end;
+}
+
+.masthead img,
+.inventory-header img {
+  position: absolute;
+}
+.masthead .logos-left {
+  top: 0.15mm;
+  left: 3.6mm;
+  width: 16.4mm;
+}
+.masthead .logos-right {
+  top: -0.5mm;
+  right: 0.6mm;
+  width: 18.5mm;
+}
+.masthead h1 {
+  margin: 0 0 1.25mm 19mm;
+  text-align: center;
+  font-size: 11pt;
+}
+.masthead strong {
+  margin-left: 10mm;
+  font-size: 13pt;
+}
+.masthead p {
+  margin: 0 32mm 0.5mm 0;
+  text-align: right;
+  font-size: 7pt;
+  font-weight: bold;
+}
+
+.metadata {
+  height: 14.5mm;
+  border: var(--frame);
+  font-size: 6.6pt;
+}
+
+.metadata td {
+  text-align: left;
+  white-space: nowrap;
+}
+.metadata td + td {
+  border-left: var(--divider);
+}
+.metadata b {
+  display: inline-block;
+  width: 56%;
+  text-align: right;
+}
+.metadata td:nth-child(2) b {
+  width: 65%;
+}
+.metadata tr:last-child td:nth-child(2) b {
+  width: 56%;
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.block h2 {
+  display: grid;
+  min-height: 2.85mm;
+  place-items: center;
+  border-bottom: var(--divider);
+  font-size: 6.65pt;
+}
+
+.block table {
+  flex: 1;
+}
+.block table tr {
+  height: 2.84mm;
+}
+
+.equipment {
+  display: grid;
+  grid-template-columns: 27% 21% 19% 33%;
+  height: 26mm;
+  border-inline: var(--frame);
+}
+
+.equipment > .block + .block {
+  border-left: var(--divider);
+}
+.equipment h2 {
+  border-bottom: var(--rule);
+}
+.equipment :is(#drill-string, #well-profile) td {
+  text-align: left;
+}
+.equipment :is(.pumps, .circulation) {
+  flex: 0 0 auto;
+}
+.equipment .pumps {
+  font-size: 5.85pt;
+}
+.equipment .pumps tr {
+  height: 2.8mm;
+}
+.equipment .circulation tr {
+  height: 2.75mm;
+}
+.pumps th[scope="row"] {
+  text-align: left;
+}
+.pumps tr:nth-child(even) td:first-child {
+  padding-left: 12mm;
+  text-align: left;
+}
+.circulation td:first-child {
+  text-align: left;
+}
+.pumps tr:nth-child(odd) > :is(th, td) {
+  border-top: var(--rule);
+  border-bottom: 0;
+}
+.pumps tr:nth-child(even) > td {
+  border-top: 0;
+}
+
+.volume-groups {
+  display: grid;
+  grid-template-rows: repeat(3, 5.85mm) minmax(0, 1fr);
+  flex: 1;
+}
+
+.volume-groups div {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  text-align: center;
+  border-bottom: var(--rule);
+}
+
+.volume-groups div:last-child {
+  padding-top: 0.4mm;
+  border-bottom: 0;
+}
+
+.report-columns {
+  display: grid;
+  grid-template-columns: 58.55% 41.45%;
+  height: 185mm;
+  border: var(--frame);
+}
+
+.report-left,
+.report-right,
+.operations {
+  display: grid;
+  min-width: 0;
+}
+.report-left {
+  grid-template-rows: 98.3mm 25.8mm minmax(0, 1fr);
+}
+.report-right {
+  grid-template-rows: 43.8mm 34.6mm 26mm 2.7mm 26mm 5.8mm 28.7mm minmax(0, 1fr);
+}
+.report-right {
+  border-left: var(--frame);
+}
+.report-left > * + *,
+.report-right > * + *,
+.operations > * + * {
+  border-top: var(--frame);
+}
+
+.report-left-bottom,
+.analysis {
+  display: grid;
+  grid-template-columns: 46.5% 53.5%;
+}
+.report-left-bottom > * + *,
+.analysis > * + * {
+  border-left: var(--divider);
+}
+.operations {
+  grid-template-rows: 28.7mm minmax(0, 1fr);
+}
+.operations .specs {
+  flex: 0 0 11.6mm;
+}
+.operations .stock {
+  border-top: var(--divider);
+}
+.report-left
+  :is(.mud-properties, .activity, .specs, .accounting)
+  tr
+  > :first-child {
+  text-align: left;
+}
+.mud-properties td:first-child {
+  border-right: 0;
+}
+.mud-properties td:nth-child(2) {
+  border-left: 0;
+  text-align: right;
+}
+.mud-properties td:nth-child(n + 3) {
+  border-left: var(--divider);
+}
+.mud-properties tr:first-child td:first-child {
+  font-weight: bold;
+}
+.surface-volume col:nth-child(4n + 1) {
+  width: 20.7%;
+}
+.surface-volume col:nth-child(4n + 2),
+.surface-volume col:nth-child(4n + 3) {
+  width: 7.5%;
+}
+.surface-volume col:nth-child(4) {
+  width: 17.8%;
+}
+.surface-volume col:nth-child(8) {
+  width: 10.8%;
+}
+.surface-volume td {
+  white-space: nowrap;
+}
+.surface-volume td:nth-child(4n + 1),
+.surface-volume td:nth-child(4n) {
+  text-align: left;
+}
+.surface-volume :is(td, th):nth-child(5) {
+  border-left: var(--divider);
+}
+.accounting :is(th, td) {
+  border-left: var(--divider);
+}
+.block .accounting {
+  flex: 0 0 auto;
+}
+.block .accounting tr {
+  height: 2.78mm;
+}
+.accounting tbody tr:nth-child(1),
+.accounting tbody tr:nth-child(7),
+.accounting tbody tr:nth-child(n + 18) {
+  font-weight: bold;
+}
+.products :is(th, td):first-child,
+.solids-equipment :is(th, td):first-child {
+  text-align: left;
+}
+.solids-equipment :is(th, td) {
+  border-left: var(--divider);
+}
+.report-right > .spacer {
+  border-top: var(--rule);
+}
+.remarks {
+  padding: 0.4mm;
+  font-size: 6.3pt;
+  line-height: 1.15;
+}
+.lithology :is(th, td) {
+  border-bottom: 0;
+  border-right: 0;
+  text-align: left;
+}
+.lithology th {
+  width: 38%;
+  padding-left: 3mm;
+  border-left: 0;
+}
+.analysis h2 {
+  justify-items: start;
+  padding-left: 0.35mm;
+}
+.analysis tr > :first-child,
+.cleaning tr > :first-child {
+  text-align: left;
+}
+.cleaning th,
+.cleaning tr > :first-child {
+  font-size: 5.9pt;
+  white-space: nowrap;
+}
+.cleaning table {
+  flex: 0 0 auto;
+}
+.cleaning table tr {
+  height: 2.65mm;
+}
+
+.report-footer {
+  display: grid;
+  grid-template-columns: 29.2% 12.6% 14.8% 43.4%;
+  height: 11.8mm;
+  border: var(--frame);
+  border-top: 0;
+}
+
+.report-footer > * + * {
+  border-left: var(--divider);
+}
+.report-footer > div {
+  padding-top: 0.4mm;
+  text-align: center;
+  font-weight: bold;
+}
+.report-footer table:first-child :is(th, td) {
+  border: 0;
+  text-align: left;
+  white-space: nowrap;
+}
+.report-footer .cost :is(th, td) {
+  height: 3.55mm;
+}
+
+.inventory-header {
+  position: relative;
+  height: 27.3mm;
+  padding: 3.9mm 0 0 6mm;
+  font-size: 7.4pt;
+  font-weight: bold;
+}
+
+.inventory-header .logos-left {
+  top: 0;
+  left: 4.8mm;
+  width: 18mm;
+}
+.inventory-header .logos-right {
+  top: 2.3mm;
+  right: 0;
+  width: 24.7mm;
+}
+.inventory-header h1 {
+  text-align: center;
+  font-size: 9.5pt;
+}
+.inventory-header p {
+  margin: 1mm 0 0 37.2%;
+  font-size: 8pt;
+}
+.inventory-header dl {
+  position: absolute;
+  top: 12mm;
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 0.55mm 1.5mm;
+}
+
+.inventory-header dt {
+  text-align: right;
+}
+.inventory-details {
+  left: 22mm;
+}
+.inventory-costs {
+  left: 65%;
+}
+
+.inventory-table {
+  border: var(--frame);
+  font-size: 7.05pt;
+}
+.inventory-table colgroup + colgroup {
+  border-left: var(--divider);
+}
+.inventory-table colgroup:nth-child(6),
+.inventory-table colgroup:nth-child(7),
+.inventory-table colgroup:nth-child(8),
+.inventory-table colgroup:nth-child(9),
+.inventory-table colgroup:nth-child(10) {
+  border-left-width: 0.63mm;
+}
+.inventory-table thead {
+  border-bottom: var(--frame);
+  font:
+    bold 7.4pt / 1.05 "Times New Roman",
+    serif;
+}
+
+.inventory-table thead th {
+  white-space: nowrap;
+}
+.inventory-table tbody tr,
+.inventory-table thead tr {
+  height: 3.56mm;
+}
+.inventory-table tbody :is(td:nth-child(2), td:nth-child(3)) {
+  text-align: left;
+}
+.inventory-table .vertical {
+  display: inline-block;
+  transform: rotate(-90deg);
+}
+
+.block :is(td, th):first-child {
+  border-left: 0;
+}
+.block :is(td, th):last-child {
+  border-right: 0;
+}
+.block :is(thead, tbody):first-child tr:first-child > :is(td, th) {
+  border-top: 0;
+}
+.block :is(tbody, tfoot):last-child tr:last-child > :is(td, th) {
+  border-bottom: 0;
+}
+
+@media screen {
+  body {
+    background: #e8e8e8;
+  }
+  .sheet {
+    margin-block: 10mm;
+    box-shadow: 0 1mm 4mm #0002;
+  }
+}

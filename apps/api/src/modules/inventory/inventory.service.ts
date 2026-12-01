@@ -1,3 +1,4 @@
+import { type DB, db, type Transaction } from "../../db";
 import {
   AppError,
   isForeignKeyViolation,
@@ -32,12 +33,16 @@ const INVENTORY_ROW = "Inventory row";
 async function toDtos(
   report: ReportContext,
   rows: InventoryRowData[],
+  executor: DB | Transaction = db,
 ): Promise<InventoryDto[]> {
-  const history = await findMovements({
-    wellId: report.well_id,
-    projectProductIds: rows.map((row) => row.inventory.project_product_id),
-    date: report.report_date,
-  });
+  const history = await findMovements(
+    {
+      wellId: report.well_id,
+      projectProductIds: rows.map((row) => row.inventory.project_product_id),
+      date: report.report_date,
+    },
+    executor,
+  );
   return rows.map((row) =>
     toInventoryDto(
       row,
@@ -60,11 +65,14 @@ async function dtoById(id: string): Promise<InventoryDto> {
   return dto;
 }
 
-export async function listInventory(query: ListInventoryQuery) {
-  const report = await findReportContext(query.report_id);
+export async function listInventory(
+  query: ListInventoryQuery,
+  executor: DB | Transaction = db,
+) {
+  const report = await findReportContext(query.report_id, executor);
   if (!report) throw notFound(REPORT);
-  const rows = await findInventoryRows(report.id);
-  return toDtos(report, rows);
+  const rows = await findInventoryRows(report.id, executor);
+  return toDtos(report, rows, executor);
 }
 
 export async function createInventoryRow(

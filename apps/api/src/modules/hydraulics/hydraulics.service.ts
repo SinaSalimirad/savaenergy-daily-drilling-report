@@ -1,3 +1,4 @@
+import { type DB, db, type Transaction } from "../../db";
 import { notFound } from "../../lib/errors";
 import { findBits } from "../bits/bit.repository";
 import { findDrillStringTools } from "../drill-string/drill-string-tool.repository";
@@ -59,19 +60,16 @@ export async function setHydraulicInput(body: SetHydraulicInputBody) {
 }
 
 /** Everything the two calculations read, taken from the other pages of the report. */
-async function loadContext(reportId: string) {
-  const report = await findReportDepths(reportId);
+async function loadContext(reportId: string, executor: DB | Transaction) {
+  const report = await findReportDepths(reportId, executor);
   if (!report) throw notFound(REPORT);
 
-  const [intervals, tools, bits, input, rheologyRows, mudSamples] =
-    await Promise.all([
-      findWellboreIntervals(reportId),
-      findDrillStringTools(reportId),
-      findBits(reportId),
-      findHydraulicInput(reportId),
-      findRheologyReadings(reportId),
-      findMudSamples(reportId),
-    ]);
+  const intervals = await findWellboreIntervals(reportId, executor);
+  const tools = await findDrillStringTools(reportId, executor);
+  const bits = await findBits(reportId, executor);
+  const input = await findHydraulicInput(reportId, executor);
+  const rheologyRows = await findRheologyReadings(reportId, executor);
+  const mudSamples = await findMudSamples(reportId, executor);
 
   // The latest sample that has the two readings every model needs.
   const reading = [...rheologyRows]
@@ -146,10 +144,16 @@ export type PressureLossDto = {
 
 export async function getPressureLoss(
   query: HydraulicsQuery,
+  executor: DB | Transaction = db,
 ): Promise<PressureLossDto> {
-  const context = await loadContext(query.report_id);
+  return pressureLossFor(await loadContext(query.report_id, executor));
+}
+
+function pressureLossFor(
+  context: Context,
+  layout = layoutOf(context),
+): PressureLossDto {
   const missing = missingFor(context, { bit: true, rop: false });
-  const layout = layoutOf(context);
   missing.push(...layout.problems);
 
   const { report, bit, input, fluid, mudWeightPcf } = context;
@@ -198,10 +202,16 @@ export type HoleCleaningDto = {
 
 export async function getHoleCleaning(
   query: HydraulicsQuery,
+  executor: DB | Transaction = db,
 ): Promise<HoleCleaningDto> {
-  const context = await loadContext(query.report_id);
+  return holeCleaningFor(await loadContext(query.report_id, executor));
+}
+
+function holeCleaningFor(
+  context: Context,
+  layout = layoutOf(context),
+): HoleCleaningDto {
   const missing = missingFor(context, { bit: false, rop: true });
-  const layout = layoutOf(context);
   missing.push(...layout.problems);
 
   const { input, fluid, mudWeightPcf } = context;
@@ -227,5 +237,20 @@ export async function getHoleCleaning(
       cuttings_density_sg:
         input.cuttings_density_sg ?? DEFAULT_CUTTINGS_DENSITY_SG,
     }),
+  };
+}
+
+export async function getHydraulicResults(
+  reportId: string,
+  executor: DB | Transaction = db,
+) {
+  const context = await loadContext(reportId, executor);
+  const layout = layoutOf(context);
+  return {
+    flowrate: context.input?.flowrate_gpm ?? null,
+    fluid: context.fluid,
+    pressure: pressureLossFor(context, layout).result,
+    cleaning: holeCleaningFor(context, layout).result,
+    placedTools: layout.tools,
   };
 }

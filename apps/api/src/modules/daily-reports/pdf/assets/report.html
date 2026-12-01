@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{title}}</title>
+    <link rel="stylesheet" href="report.css">
+  </head>
+  <body>
+    <main>
+      <article class="sheet report" aria-labelledby="report-title">
+        <header class="masthead">
+          <span class="operator-brand">{{operator}}</span>
+          <h1 id="report-title">DAILY DRILLING FLUIDS REPORT No. <strong>{{reportNumber}}</strong></h1>
+          <p>Section&nbsp;: &nbsp;{{holeSize}}</p>
+          <img class="logos-right" src="sava-energy.png" alt="Sava Energy">
+        </header>
+
+        <table class="metadata" aria-label="Report details">
+          <colgroup><col style="width: 33.4%"><col style="width: 27.3%"><col></colgroup>
+          <tbody>
+            <tr><td><b>Operator :</b> {{operator}}</td><td><b>Field / Country :</b> {{field}}</td><td><b>Mud Type :</b> {{mudType}}</td></tr>
+            <tr><td><b>Well Name :</b> {{wellName}}</td><td><b>Rig Name :</b> {{rig}}</td><td><b>Date :</b> {{date}}</td></tr>
+            <tr><td><b>Contractor :</b> {{contractor}}</td><td><b>Well Designation :</b> {{designation}}</td><td><b>Spud Date :</b> {{spudDate}}</td></tr>
+            <tr><td><b>Operator Rep. :</b></td><td></td><td><b>Bit Depth / TD / TVD (m) :</b> {{depths}}</td></tr>
+            <tr><td><b>Contractor Rep. :</b></td><td><b>Well Status :</b> {{wellStatus}}</td><td><b>Present Activity :</b></td></tr>
+          </tbody>
+        </table>
+
+        <div class="equipment">
+          <section class="block">
+            <h2>DRILLING ASSEMBLY</h2>
+            <table><tbody id="drill-string">{{drill-string}}</tbody></table>
+          </section>
+          <section class="block">
+            <h2>WELL PROFILE</h2>
+            <table><tbody id="well-profile">{{well-profile}}</tbody></table>
+          </section>
+          <section class="block">
+            <h2>MUD VOLUME (bbl)</h2>
+            <div class="volume-groups">
+              <div><span>Hole<br>{{holeVolume}}</span><span>String<br>{{stringVolume}}</span><span>Annulus<br>{{annulusVolume}}</span></div>
+              <div><span>Below Bit<br>{{belowBitVolume}}</span><span>Fluid not mud<br>{{nonMudVolume}}</span></div>
+              <div><span>Act. Vol.<br>{{activeVolume}}</span><span>Res. Vol.<br>{{reserveVolume}}</span><span>TCV<br>{{circulatingVolume}}</span></div>
+              <div>Daily Drilled (m) / Volume (bbl)</div>
+            </div>
+          </section>
+          <section class="block">
+            <h2>PUMP INFORMATION</h2>
+            <table class="pumps">
+              <colgroup><col style="width: 10%"><col style="width: 58%"><col><col></colgroup>
+              <tbody>{{pumps}}</tbody>
+            </table>
+            <table class="circulation"><tbody>
+              <tr><td>Flowrate</td><td>GPM {{flowrate}}</td><td>SPP (psi)</td><td></td></tr>
+              <tr><td>B’Up</td><td>min/Strk</td><td>TCT</td><td></td></tr>
+            </tbody></table>
+          </section>
+        </div>
+
+        <div class="report-columns">
+          <div class="report-left">
+            <section class="block">
+              <h2>MUD PROPERTIES</h2>
+              <table class="mud-properties">
+                <colgroup><col style="width: 32%"><col style="width: 14.5%"><col span="3"></colgroup>
+                <tbody>{{mud-properties}}</tbody>
+              </table>
+            </section>
+            <section class="block">
+              <h2>SURFACE VOLUME INFORMATION</h2>
+              <table class="surface-volume">
+                <colgroup><col><col><col><col><col><col><col><col></colgroup>
+                <thead><tr><th>Tanks / Status</th><th>MW</th><th>Vol.</th><th>Mud Type</th><th>Tanks / Status</th><th>MW</th><th>Vol.</th><th>Mud Type</th></tr></thead>
+                <tbody>{{pit-volumes}}</tbody>
+              </table>
+            </section>
+            <div class="report-left-bottom">
+              <div class="operations">
+                <section class="block">
+                  <h2>IADC / Hours</h2>
+                  <table class="activity">
+                    <colgroup><col style="width: 86%"><col></colgroup>
+                    <tbody>{{activities}}</tbody>
+                    <tfoot><tr><th scope="row">Total Hours</th><td></td></tr></tfoot>
+                  </table>
+                </section>
+                <section class="block">
+                  <h2>MUD PROPERTY SPECS</h2>
+                  <table class="specs">
+                    <thead><tr><th>Item</th><th>Plan</th><th>Actual</th></tr></thead>
+                    <tbody>
+                      <tr><td>Mud Weight</td><td></td><td>{{actualWeight}}</td></tr>
+                      <tr><td>Yield Point</td><td></td><td>{{actualYield}}</td></tr>
+                      <tr><td>API Fluid Loss</td><td></td><td>{{actualFiltrate}}</td></tr>
+                    </tbody>
+                  </table>
+                  <table class="stock">
+                    <colgroup><col style="width: 12%"><col style="width: 50%"><col style="width: 16%"><col></colgroup>
+                    <thead><tr><th>No.</th><th>Product</th><th>Stock</th><th>Unit</th></tr></thead>
+                    <tbody>{{selected-stock}}</tbody>
+                  </table>
+                </section>
+              </div>
+              <section class="block">
+                <h2>MUD VOLUME ACCOUNTING (bbl)</h2>
+                <table class="accounting">
+                  <colgroup><col style="width: 40%"><col span="3"></colgroup>
+                  <thead><tr><th>Item</th><th>Daily</th><th>Section</th><th>Well</th></tr></thead>
+                  <tbody>{{accounting}}</tbody>
+                </table>
+              </section>
+            </div>
+          </div>
+
+          <div class="report-right">
+            <section class="block">
+              <h2>PRODUCTS USED LAST 24 Hrs</h2>
+              <table class="products">
+                <colgroup><col style="width: 37%"><col style="width: 13%"><col style="width: 17%"><col style="width: 13%"><col></colgroup>
+                <thead><tr><th>Product Name</th><th>Package</th><th>Used</th><th>Final</th><th>Cost ({{currency}})</th></tr></thead>
+                <tbody>{{products-used}}</tbody>
+              </table>
+            </section>
+            <section class="block">
+              <h2>SOLIDS CONTROL EQUIPMENT Hrs Used</h2>
+              <table class="solids-equipment">
+                <colgroup><col style="width: 37%"><col style="width: 23.5%"><col style="width: 18.5%"><col style="width: 7%"><col></colgroup>
+                <thead><tr><th>Type</th><th>Model or Size</th><th>Usage</th><th>hr</th><th>Cum hr</th></tr></thead>
+                <tbody>{{solids-equipment}}</tbody>
+              </table>
+            </section>
+            <section class="block">
+              <h2>DRILLING REMARKS</h2>
+              <p class="remarks"></p>
+            </section>
+            <div class="spacer" aria-hidden="true"></div>
+            <section class="block">
+              <h2>DRILLING FLUIDS REMARKS AND TREATMENT</h2>
+              <p class="remarks"></p>
+            </section>
+            <table class="lithology"><tbody><tr><th scope="row">Formation &amp; Lithology :</th><td></td></tr></tbody></table>
+            <div class="analysis">
+              <section class="block">
+                <h2>SOLIDS ANAL. (%/lb/bbl)</h2>
+                <table><colgroup><col style="width: 62%"><col></colgroup><tbody>{{solids-analysis}}</tbody></table>
+              </section>
+              <section class="block">
+                <h2>RHEOLOGY &amp; HYDRAULICS</h2>
+                <table><colgroup><col style="width: 64%"><col></colgroup><tbody>{{hydraulics}}</tbody></table>
+              </section>
+            </div>
+            <section class="block cleaning" aria-label="Hole cleaning">
+              <table>
+                <colgroup><col style="width: 28%"><col span="4"></colgroup>
+                <thead><tr><th>HOLE CLEANING</th><th>DP in CSG</th><th>DP in O/H</th><th>BHA in CSG</th><th>BHA in O/H</th></tr></thead>
+                <tbody>{{hole-cleaning}}</tbody>
+              </table>
+            </section>
+          </div>
+        </div>
+
+        <footer class="report-footer">
+          <table>
+            <colgroup><col style="width: 58%"><col style="width: 27%"><col></colgroup>
+            <thead><tr><th>FLUIDS ENGR</th><th>DATE ARR.</th><th>DAYS</th></tr></thead>
+            <tbody><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></tbody>
+          </table>
+          <div>RIG PHONE</div>
+          <div>WAREHOUSE PHONE</div>
+          <table class="cost">
+            <colgroup><col style="width: 9%"><col><col><col><col></colgroup>
+            <thead><tr><th>({{currency}})</th><th>Stock Value</th><th>Daily Cost</th><th>Monthly Cost</th><th>Cum. Cost</th></tr></thead>
+            <tbody>{{footer-costs}}</tbody>
+          </table>
+        </footer>
+      </article>
+
+      {{inventoryPages}}
+      {{continuation}}
+    </main>
+  </body>
+</html>

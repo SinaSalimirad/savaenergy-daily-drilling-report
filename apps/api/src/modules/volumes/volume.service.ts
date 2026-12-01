@@ -1,3 +1,4 @@
+import { type DB, db, type Transaction } from "../../db";
 import { notFound } from "../../lib/errors";
 import { findReportContext } from "../inventory/inventory.repository";
 import { findPitReadings } from "../pit-readings/pit-reading.repository";
@@ -56,20 +57,21 @@ export type VolumeSheetDto = {
 };
 
 /** Walks the reports of the well up to this one, in date order, and builds its sheet. */
-async function buildSheet(reportId: string): Promise<VolumeSheetDto> {
-  const report = await findReportContext(reportId);
+async function buildSheet(
+  reportId: string,
+  executor: DB | Transaction = db,
+): Promise<VolumeSheetDto> {
+  const report = await findReportContext(reportId, executor);
   if (!report) throw notFound(REPORT);
 
-  const reports = await findWellReports(report.well_id);
+  const reports = await findWellReports(report.well_id, executor);
   const upTo = reports.findIndex((item) => item.id === reportId);
   const history = reports.slice(0, upTo + 1);
   const ids = history.map((item) => item.id);
 
-  const [accountings, losses, pitRows] = await Promise.all([
-    findAccountings(ids),
-    findLosses(ids),
-    findPitReadings(reportId),
-  ]);
+  const accountings = await findAccountings(ids, executor);
+  const losses = await findLosses(ids, executor);
+  const pitRows = await findPitReadings(reportId, executor);
   const entries: ReportEntry[] = history.map((item) => {
     const accounting = accountings.find((row) => row.report_id === item.id);
     const loss = losses.find((row) => row.report_id === item.id);
@@ -114,8 +116,11 @@ async function buildSheet(reportId: string): Promise<VolumeSheetDto> {
   };
 }
 
-export async function getVolumeSheet(query: VolumeSheetQuery) {
-  return buildSheet(query.report_id);
+export async function getVolumeSheet(
+  query: VolumeSheetQuery,
+  executor: DB | Transaction = db,
+) {
+  return buildSheet(query.report_id, executor);
 }
 
 export async function setVolumeAccounting(body: SetVolumeAccountingBody) {

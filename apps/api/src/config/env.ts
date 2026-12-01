@@ -13,6 +13,10 @@ const envSchema = z.object({
     .default("info"),
   // The browser origin of the web app, allowed by CORS.
   WEB_ORIGIN: z.url().default("http://localhost:3000"),
+  PDF_RENDERER_URL: z
+    .url({ protocol: /^https?$/ })
+    .default("http://127.0.0.1:9030"),
+  PDF_CHROMIUM_PATH: z.string().trim().min(1).optional(),
 });
 
 export type Env = z.infer<typeof envSchema>;
