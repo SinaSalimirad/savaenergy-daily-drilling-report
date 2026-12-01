@@ -1,0 +1,53 @@
+      <article class="sheet inventory" aria-labelledby="inventory-title">
+        <header class="inventory-header">
+          <span class="operator-brand">{{operator}}</span>
+          <img class="logos-right" src="sava-energy.png" alt="Sava Energy">
+          <h1 id="inventory-title">WELLSITE CHEMICAL INVENTORY</h1>
+          <p>{{wellName}}</p>
+          <dl class="inventory-details">
+            <dt>Date :</dt><dd>{{date}}</dd>
+            <dt>Spud Date :</dt><dd>{{spudDate}}</dd>
+            <dt>Report #</dt><dd>{{reportNumber}}</dd>
+          </dl>
+          <dl class="inventory-costs">
+            <dt>Daily Cost ({{currency}}) :</dt><dd>{{dailyCost}}</dd>
+            <dt>Section Cost ({{currency}}) :</dt><dd>{{sectionCost}}</dd>
+            <dt>Monthly Cost ({{currency}}) :</dt><dd>{{monthlyCost}}</dd>
+            <dt>Cumulative Cost ({{currency}}) :</dt><dd>{{cumulativeCost}}</dd>
+          </dl>
+        </header>
+        <table class="inventory-table">
+          <colgroup><col style="width: 3%"></colgroup>
+          <colgroup><col style="width: 16.7%"></colgroup>
+          <colgroup><col style="width: 5.6%"></colgroup>
+          <colgroup><col style="width: 9%"></colgroup>
+          <colgroup><col style="width: 4.7%"></colgroup>
+          <colgroup><col style="width: 6.3%"><col style="width: 6.4%"></colgroup>
+          <colgroup><col style="width: 5.5%"></colgroup>
+          <colgroup><col style="width: 5.5%"><col style="width: 5.5%"></colgroup>
+          <colgroup><col style="width: 5.5%"><col style="width: 5.5%"><col style="width: 5.5%"></colgroup>
+          <colgroup><col style="width: 5.5%"></colgroup>
+          <colgroup><col></colgroup>
+          <thead>
+            <tr>
+              <th rowspan="2" scope="col"><span class="vertical">No.</span></th>
+              <th rowspan="2" scope="col">Product Name</th>
+              <th rowspan="2" scope="col">Package</th>
+              <th rowspan="2" scope="col">Unit<br>Price ({{currency}})</th>
+              <th rowspan="2" scope="col">Initial<br>Stock</th>
+              <th colspan="2" scope="colgroup">Daily</th>
+              <th scope="colgroup">Section</th>
+              <th colspan="2" scope="colgroup">Monthly</th>
+              <th colspan="3" scope="colgroup">Cum</th>
+              <th rowspan="2" scope="col">Final<br>Stock</th>
+              <th rowspan="2" scope="col">Daily<br>Cost ({{currency}})</th>
+            </tr>
+            <tr>
+              <th scope="col">Rec.</th><th scope="col">Used</th><th scope="col">Used</th>
+              <th scope="col">Rec.</th><th scope="col">Used</th>
+              <th scope="col">Rec.</th><th scope="col">Used</th><th scope="col">Return</th>
+            </tr>
+          </thead>
+          <tbody>{{inventory-rows}}</tbody>
+        </table>
+      </article>

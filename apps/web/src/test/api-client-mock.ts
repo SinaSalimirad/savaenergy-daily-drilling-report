@@ -50,6 +50,7 @@ export const inventoryById = mock((_: { id: string }) => ({
 }));
 
 mock.module("@/lib/api-client", () => ({
+  apiUrl: "http://localhost:3001",
   api: {
     projects: Object.assign(projectById, { get: listProjects }),
     sections: Object.assign(sectionById, { get: mock() }),

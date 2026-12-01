@@ -1,6 +1,13 @@
 "use client";
 
-import { MoreHorizontalIcon, PencilIcon, Trash2Icon } from "lucide-react";
+import { useMutation } from "@tanstack/react-query";
+import {
+  DownloadIcon,
+  LoaderCircleIcon,
+  MoreHorizontalIcon,
+  PencilIcon,
+  Trash2Icon,
+} from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -13,6 +20,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import type { DailyReport } from "../api";
+import { downloadReportPdf } from "../download-report-pdf";
 import { DeleteDailyReportDialog } from "./delete-daily-report-dialog";
 import { EditDailyReportDialog } from "./edit-daily-report-dialog";
 
@@ -22,6 +30,7 @@ type OpenDialog = "edit" | "delete" | null;
 
 export function DailyReportActionsMenu({ report }: { report: DailyReport }) {
   const [openDialog, setOpenDialog] = useState<OpenDialog>(null);
+  const pdf = useMutation({ mutationFn: downloadReportPdf });
 
   return (
     <>
@@ -45,6 +54,18 @@ export function DailyReportActionsMenu({ report }: { report: DailyReport }) {
             <DropdownMenuLabel>Report actions</DropdownMenuLabel>
           </DropdownMenuGroup>
 
+          <DropdownMenuItem
+            className="px-2 py-2"
+            disabled={pdf.isPending}
+            onClick={() => pdf.mutate(report.id)}
+          >
+            {pdf.isPending ? (
+              <LoaderCircleIcon className="animate-spin" />
+            ) : (
+              <DownloadIcon />
+            )}
+            {pdf.isPending ? "Generating PDF…" : "Download PDF"}
+          </DropdownMenuItem>
           <DropdownMenuItem
             className="px-2 py-2"
             onClick={() => setOpenDialog("edit")}

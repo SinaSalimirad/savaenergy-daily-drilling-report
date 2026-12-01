@@ -1,4 +1,5 @@
 import { Elysia } from "elysia";
+import * as z from "zod";
 import {
   createDailyReportSchema,
   dailyReportIdParamsSchema,
@@ -12,6 +13,7 @@ import {
   listDailyReports,
   updateDailyReport,
 } from "./daily-report.service";
+import { downloadDailyReportPdf } from "./pdf/report-pdf.service";
 
 // Routes only parse input and call the service. Rules live in the service.
 // Daily reports have no archive: they are deleted with `DELETE`.
@@ -29,6 +31,15 @@ export const dailyReportRoutes = new Elysia({ prefix: "/daily-reports" })
     async ({ body, status }) =>
       status(201, { data: await createDailyReport(body) }),
     { body: createDailyReportSchema },
+  )
+  .get(
+    "/:id/pdf",
+    ({ params, query }) =>
+      downloadDailyReportPdf(params.id, query.mode === "inline"),
+    {
+      params: dailyReportIdParamsSchema,
+      query: z.object({ mode: z.literal("inline").optional() }),
+    },
   )
   .get(
     "/:id",

@@ -1740,7 +1740,15 @@ async function main() {
       candidates: ["drill_string_tools"],
       rows: drillStringTools,
     },
-    { key: "bits", candidates: ["bits"], rows: bits },
+    {
+      key: "bits",
+      candidates: ["bits"],
+      // pg encodes JavaScript arrays as SQL arrays, but nozzles is JSONB.
+      rows: bits.map((bit) => ({
+        ...bit,
+        nozzles: JSON.stringify(bit.nozzles),
+      })),
+    },
     {
       key: "survey stations",
       candidates: ["survey_stations"],

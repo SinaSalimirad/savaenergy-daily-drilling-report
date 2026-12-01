@@ -24,5 +24,17 @@ services:
       start_period: 10s
     logging: *logging
 
+  gotenberg:
+    image: gotenberg/gotenberg:9-chromium
+    restart: unless-stopped
+    environment:
+      CHROMIUM_DISABLE_JAVASCRIPT: "true"
+      CHROMIUM_DENY_PUBLIC_IPS: "true"
+      CHROMIUM_DENY_PRIVATE_IPS: "true"
+      API_DISABLE_DOWNLOAD_FROM: "true"
+    ports:
+      - "127.0.0.1:9030:3000"
+    logging: *logging
+
 volumes:
   postgres-data:

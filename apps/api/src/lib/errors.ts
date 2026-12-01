@@ -1,6 +1,6 @@
 import { DrizzleQueryError } from "drizzle-orm";
 
-export type ErrorStatus = 400 | 404 | 409;
+export type ErrorStatus = 400 | 404 | 409 | 503;
 
 /** An error the client is allowed to see. Anything else becomes a generic 500. */
 export class AppError extends Error {

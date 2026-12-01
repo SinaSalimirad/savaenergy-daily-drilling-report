@@ -42,7 +42,7 @@ export const app = new Elysia()
     }),
   )
   // The web app runs only in the browser, so it calls the API cross-origin.
-  .use(cors({ origin: env.WEB_ORIGIN }))
+  .use(cors({ origin: env.WEB_ORIGIN, exposeHeaders: ["Content-Disposition"] }))
   .use(errorHandler)
   .get("/health", () => ({
     data: { status: "ok" },

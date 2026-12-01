@@ -1,3 +1,4 @@
+import { type DB, db, type Transaction } from "../../db";
 import { notFound } from "../../lib/errors";
 import { translateSampleError } from "../_shared/sample-errors";
 import { findReportContext } from "../inventory/inventory.repository";
@@ -22,15 +23,17 @@ const REPORT = "Daily report";
 const SAMPLE = "Solids analysis";
 
 // The salt of the rig's solids analysis is NaCl: its table turns chlorides into salt water.
-const brineTable = () => findSaltTableRows({ salt_type: "NaCl" });
+const brineTable = (executor: DB | Transaction = db) =>
+  findSaltTableRows({ salt_type: "NaCl" }, executor);
 
-export async function listSolidsAnalyses(query: ListSolidsAnalysesQuery) {
-  const report = await findReportContext(query.report_id);
+export async function listSolidsAnalyses(
+  query: ListSolidsAnalysesQuery,
+  executor: DB | Transaction = db,
+) {
+  const report = await findReportContext(query.report_id, executor);
   if (!report) throw notFound(REPORT);
-  const [rows, brine] = await Promise.all([
-    findSolidsAnalyses(report.id),
-    brineTable(),
-  ]);
+  const rows = await findSolidsAnalyses(report.id, executor);
+  const brine = await brineTable(executor);
   return rows.map((row) => toSolidsAnalysisDto(row, brine));
 }
 
